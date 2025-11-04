@@ -135,7 +135,7 @@ def scrape_devil_fruits(limit = None):
     with requests.Session() as session:
         for df in dfs_to_process:
             details = scrape_df_details(df['url'], session=session)
-            df['habilities'] = details.get('habilities')
+            df['abilities'] = details.get('abilities')
             for stat_key, stat_value in details.get('statistics', {}).items():
                 nk = normalize_stat_key(stat_key)
                 if nk:
@@ -209,13 +209,13 @@ def scrape_df_details(url, session=None, timeout=15):
         return {'description': None}
 
     soup = BeautifulSoup(r.content, "html.parser")
-    habilities = get_habilities(soup)
+    abilities = get_abilities(soup)
     statistics = get_statistics(soup)
     save_image(soup)
 
-    return {'habilities': habilities, 'statistics': statistics}
+    return {'abilities': abilities, 'statistics': statistics}
 
-def get_habilities(soup):
+def get_abilities(soup):
     p = soup.find('div', attrs={'id': 'mw-content-text'}).find('div', attrs={'class': 'mw-content-ltr mw-parser-output'}).p
 
     for tag in p.find_all(['sup']):
