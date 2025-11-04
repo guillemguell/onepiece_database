@@ -14,7 +14,7 @@ from src.scraper.devil_fruits import scrape_devil_fruits
 RAW_DIR = Path("data/raw")
 RAW_FILE_DF = RAW_DIR / "devil_fruits_raw.csv"
 FIELDNAMES_DF = [
-    "name", "url", "category", "subcategory", "is_canon", "habilities",
+    "name", "url", "category", "subcategory", "is_canon", "abilities",
     "japanese_name", "romanized_name", "official_english_name", "meaning",
     "usage_debut", "type", "previous_user", "current_user"
 ]
